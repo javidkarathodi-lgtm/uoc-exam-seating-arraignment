@@ -164,7 +164,7 @@
                 <div>
                     <div class="flex items-center gap-2.5">
                         <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">UniExam SeatPro</span>
-                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">v9.3 Auto-Date & Mismatch Filter</span>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">v9.4 Full Paper Name Fix</span>
                     </div>
                     <div class="flex items-center gap-2 text-xs text-slate-400">
                         <span>Smart University Examination Suite</span>
@@ -188,7 +188,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Examination Seating & Nominal Roll Suite</h1>
-                    <p class="text-slate-500 text-sm font-medium mt-1">Auto-fetches Exam Date from uploaded files • Flags & skips wrong-date or duplicate files automatically</p>
+                    <p class="text-slate-500 text-sm font-medium mt-1">Full multi-line course/paper title extraction • Auto-Date fetch & Mismatch/Duplicate guard</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
@@ -327,7 +327,7 @@
                 </div>
             </div>
 
-            <!-- File Status (Displays Inline Date Mismatch & Duplicate File Alerts) -->
+            <!-- File Status -->
             <div id="fileStatusBox" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-sm text-emerald-950"></div>
 
             <!-- Report Navigation Pills -->
@@ -549,7 +549,7 @@
                     currentSession,
                     sessionsData
                 };
-                localStorage.setItem('examSeatingAppState_v9.3', JSON.stringify(state));
+                localStorage.setItem('examSeatingAppState_v9.4', JSON.stringify(state));
                 const badge = document.getElementById('autoSaveBadge');
                 if (badge) badge.classList.remove('hidden');
             } catch (e) {
@@ -559,7 +559,7 @@
 
         function loadFromStorage() {
             try {
-                const keys = ['examSeatingAppState_v9.3', 'examSeatingAppState_v9.2', 'examSeatingAppState_v9.1'];
+                const keys = ['examSeatingAppState_v9.4', 'examSeatingAppState_v9.3', 'examSeatingAppState_v9.2'];
                 let raw = null;
                 for (const k of keys) {
                     raw = localStorage.getItem(k);
@@ -780,10 +780,6 @@
             loadSessionState(currentSession);
         }
 
-        // Two-pass file processor:
-        // 1. Parses all uploaded files to extract their dates, subjects, and students.
-        // 2. Automatically determines the Main Exam Date (majority date across uploaded files).
-        // 3. Flags & skips any file that has a Date Mismatch or is a Duplicate Content upload, while reading all valid files!
         async function processFiles(isFromFileInputChange = false) {
             if (isProcessingFiles) return;
             const files = document.getElementById('fileInput').files;
@@ -802,7 +798,6 @@
             if (pBtn) { pBtn.disabled = true; pBtn.textContent = "Verifying..."; }
 
             try {
-                // If user clicked "Process" button without choosing new files, reset current batch so it doesn't false-flag everything as duplicate
                 if (!isFromFileInputChange) {
                     masterData = [];
                     fileLogs = [];
@@ -816,7 +811,6 @@
                         <p class="text-base font-extrabold">Auto-Detecting Exam Date & Verifying ${files.length} File(s)...</p>
                     </div>`;
 
-                // PASS 1: Parse all files into temporary objects first
                 let parsedBatch = [];
                 const baseFileIdx = uploadedContentHashes.length;
 
@@ -837,8 +831,6 @@
                     }
                 }
 
-                // PASS 2: Auto-detect Main Exam Date!
-                // If sessionMainDate is not yet locked by an earlier batch, find the most frequent (majority) date in this batch
                 if (!sessionMainDate) {
                     const dateCounts = {};
                     parsedBatch.forEach(item => {
@@ -860,17 +852,14 @@
                     }
                 }
 
-                // PASS 3: Verify each file against Content Duplicate & Main Exam Date Mismatch
                 let validPaperNumber = masterData.length > 0 ? (new Set(masterData.map(s => getPaperKey(s))).size + 1) : 1;
 
                 parsedBatch.forEach(item => {
-                    // 1. Check if empty
                     if (item.students.length === 0) {
                         fileLogs.push(`<div class="flex justify-between items-center bg-red-50 px-3 py-1.5 rounded-lg border border-red-200"><span class="font-semibold text-red-700">${item.fileName}</span><span class="text-xs font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded">0 Students Found</span></div>`);
                         return;
                     }
 
-                    // 2. Check Content Duplicate (same subject + same register numbers list)
                     if (uploadedContentHashes.includes(item.contentHash)) {
                         fileLogs.push(`
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-amber-50 px-3 py-2 rounded-lg border-2 border-amber-300 gap-1">
@@ -880,7 +869,6 @@
                         return;
                     }
 
-                    // 3. Check Date Mismatch against auto-fetched sessionMainDate
                     if (sessionMainDate && item.detectedDate && item.detectedDate !== sessionMainDate) {
                         fileLogs.push(`
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-red-50 px-3 py-2 rounded-lg border-2 border-red-400 gap-1">
@@ -890,7 +878,6 @@
                         return;
                     }
 
-                    // 4. Valid File! Add to masterData and record hash
                     uploadedContentHashes.push(item.contentHash);
                     if (item.detectedCollege && !document.getElementById('collegeName').value.trim()) {
                         document.getElementById('collegeName').value = item.detectedCollege;
@@ -912,7 +899,6 @@
                     });
                 });
 
-                // Clear fileInput value so selecting the same or additional files later works cleanly
                 document.getElementById('fileInput').value = '';
 
                 if (masterData.length === 0) {
@@ -951,8 +937,9 @@
             return s.toUpperCase();
         }
 
-        function parsePageMetadata(cleanPageText, fallbackSubject, fallbackScheme, fallbackType, fallbackSlot) {
-            let subj = fallbackSubject;
+        // Fixed Parser: Never truncates multi-line paper titles or paper titles containing colons (e.g. "Indian Polity : Political Dynamics and Emerging Trends")
+        function parsePageMetadata(cleanPageText, fileFallbackSubject, fallbackScheme, fallbackType, fallbackSlot) {
+            let subj = fileFallbackSubject;
             let scheme = fallbackScheme;
             let bType = fallbackType;
             let slot = fallbackSlot;
@@ -973,24 +960,35 @@
                 }
             }
 
-            const slotMatch = cleanPageText.match(/Slot\s*:?\s*\|?\s*(.*?)(?=Date of Examination|Exam Date|Paper|SI\.No|Sl\.No|#|$)/i);
+            const slotMatch = cleanPageText.match(/\bSlot\s*:\s*\|?\s*(.*?)(?=\bDate\s*of\s*Exam|\bExam\s*Date|\bPaper\s*Details|\bSI\.No|\bSl\.No|#|$)/i);
             if (slotMatch && slotMatch[1] && slotMatch[1].trim()) {
                 slot = slotMatch[1].trim().replace(/\s*\|\s*/g, ' ');
             }
 
-            const paperDetailsMatch = cleanPageText.match(/Paper\s*Details\s*:?\s*\|?\s*(.*?)(?=Exam\s*Date|Date\s*of\s*Exam|SI\.No|Sl\.No|#|Register\s*Number|Reg\.?\s*No)/i);
-            const paperColonMatch = cleanPageText.match(/\bPaper\s*:\s*\|?\s*(.*?)(?=Slot|Exam\s*Date|Date\s*of\s*Exam|SI\.No|Sl\.No|#|Register\s*Number)/i);
-            const courseBracketMatch = cleanPageText.match(/Course\s*:?\s*\|?\s*([^\n\|]+?\[[^\]]+\])/i);
-            const coursePlainMatch = cleanPageText.match(/Course\s*:?\s*\|?\s*(.*?)(?=Paper|Slot|Exam\s*Date|Date\s*of\s*Exam|SI\.No|Sl\.No|#)/i);
+            // Capture full Course or Paper Details across multiple lines (allows colons inside the title, stops only at Slot: / Exam Date: / Sl.No)
+            const paperDetailsMatch = cleanPageText.match(/\bPaper\s*Details\s*:\s*\|?\s*(.*?)(?=\bExam\s*Date|\bDate\s*of\s*Exam|\bSI\.No|\bSl\.No|#|\bRegister\s*Number|\bReg\.?\s*No)/i);
+            const courseFullMatch = cleanPageText.match(/\bCourse\s*:\s*\|?\s*(.*?)(?=\bSlot\s*:|\bPaper\s*Details\s*:|\bExam\s*Date|\bDate\s*of\s*Exam|\bSI\.No|\bSl\.No|#)/i);
 
-            if (paperDetailsMatch && paperDetailsMatch[1].trim().length > 2) {
-                subj = "PAPER DETAILS: " + paperDetailsMatch[1].trim().replace(/\s*\|\s*/g, ' ');
-            } else if (paperColonMatch && paperColonMatch[1].trim().length > 2) {
-                subj = "PAPER DETAILS: " + paperColonMatch[1].trim().replace(/\s*\|\s*/g, ' ');
-            } else if (courseBracketMatch && courseBracketMatch[1].trim().length > 2) {
-                subj = "PAPER DETAILS: " + courseBracketMatch[1].trim().replace(/\s*\|\s*/g, ' ') + (slot ? ` --(${slot})` : "");
-            } else if (coursePlainMatch && coursePlainMatch[1].trim().length > 2 && slot) {
-                subj = "PAPER DETAILS: " + coursePlainMatch[1].trim().replace(/\s*\|\s*/g, ' ') + ` --(${slot})`;
+            let extractedTitle = "";
+            if (paperDetailsMatch && paperDetailsMatch[1].trim().length > 3) {
+                extractedTitle = paperDetailsMatch[1].trim().replace(/\s*\|\s*/g, ' ');
+            } else if (courseFullMatch && courseFullMatch[1].trim().length > 3) {
+                extractedTitle = courseFullMatch[1].trim().replace(/\s*\|\s*/g, ' ');
+                if (slot && !extractedTitle.includes(slot)) {
+                    extractedTitle += ` --(${slot})`;
+                }
+            }
+
+            if (extractedTitle) {
+                // Safety check: If the extracted title somehow lost the beginning (e.g., starts with "SYLLABUS]"), use the full filename fallback + slot!
+                if (/^SYLLABUS\]/i.test(extractedTitle) || (extractedTitle.includes(']') && !extractedTitle.includes('['))) {
+                    const baseFromFn = fileFallbackSubject.replace(/^PAPER DETAILS:\s*/i, '');
+                    subj = "PAPER DETAILS: " + baseFromFn + (slot && !baseFromFn.includes(slot) ? ` --(${slot})` : "");
+                } else {
+                    subj = "PAPER DETAILS: " + extractedTitle;
+                }
+            } else if (slot && !subj.includes(slot)) {
+                subj = `${fileFallbackSubject} --(${slot})`;
             }
 
             return { subject: subj.toUpperCase(), scheme, type: bType, slot };
@@ -1014,6 +1012,7 @@
             else if (/PG/i.test(file.name)) { fileScheme = "PG"; }
             else if (/CBCSS/i.test(file.name)) { fileScheme = "CBCSS"; }
 
+            // Clean filename fallback (e.g. "POL3MN202 - Indian Polity _ Political Dynamics and Emerging Trends [Political S")
             let cleanFileName = file.name.replace(/\.pdf$/i, '').replace(/^NR_/i, '').trim();
             const fnAfterYear = cleanFileName.match(/202\d[_\-\s]+(.*)/i);
             let fileFallbackSubject = "PAPER DETAILS: " + (fnAfterYear && fnAfterYear[1].trim() ? fnAfterYear[1].trim() : cleanFileName).toUpperCase();
@@ -1061,8 +1060,9 @@
                 });
                 const cleanPageText = pageLines.join(" ").replace(/\s+/g, " ");
 
+                // Parse full page header once per page using the complete joined text (prevents multi-line title truncation!)
                 if (/(?:Paper\s*Details|Course\s*:|Nominal\s*Roll|University\s*of\s*Calicut)/i.test(cleanPageText)) {
-                    const meta = parsePageMetadata(cleanPageText, activeSubject, activeScheme, activeBroadType, activeSlot);
+                    const meta = parsePageMetadata(cleanPageText, fileFallbackSubject, activeScheme, activeBroadType, activeSlot);
                     if (meta.subject !== activeSubject && i > 1) subPaperCounter++;
                     activeSubject = meta.subject;
                     activeScheme = meta.scheme;
@@ -1084,7 +1084,6 @@
 
                 if (activeScheme === "FYUG") hasFyug = true;
 
-                // Extract Exam Date from PDF text
                 const dateMatch = cleanPageText.match(/(?:Exam\s*Date|Date\s*of\s*Examination)\s*:?\s*\|?\s*(\d{2}[\.\-\/]\d{2}[\.\-\/]\d{4})/i);
                 if (dateMatch && !detectedDate) {
                     detectedDate = dateMatch[1].replace(/[\.\/]/g, '-');
@@ -1093,19 +1092,8 @@
                 if (/4\/202\d/i.test(cleanPageText) || /April/i.test(cleanPageText)) detectedMonth = "April";
                 else if (/11\/202\d/i.test(cleanPageText) || /November/i.test(cleanPageText)) detectedMonth = "November";
 
-                let midPageBuffer = "";
+                // Extract students on this page
                 rows.forEach(r => {
-                    const rowLine = r.items.map(it => it.str).join(" ");
-                    if (/(?:Paper\s*Details|Course\s*:|Slot\s*:)/i.test(rowLine)) {
-                        midPageBuffer += " " + rowLine;
-                        const updated = parsePageMetadata(midPageBuffer.replace(/\s+/g, " "), activeSubject, activeScheme, activeBroadType, activeSlot);
-                        if (updated.subject !== activeSubject) subPaperCounter++;
-                        activeSubject = updated.subject;
-                        activeScheme = updated.scheme;
-                        activeBroadType = updated.type;
-                        activeSlot = updated.slot;
-                    }
-
                     for (let k = 0; k < r.items.length; k++) {
                         const token = r.items[k].str.replace(/\s+/g, '');
                         if (singleRegTest.test(token) && !/^(PAGE|DATE|SLOT|TIME|EXAM|CORE|FYUG|CBCS|SDEC)/i.test(token) && /^[A-Z]{4}[A-Z0]{2,4}\d{2,4}$/.test(token)) {
@@ -1135,13 +1123,11 @@
                                 const logKey = `${activeScheme} • ${activeSubject}`;
                                 subjectsBreakdown[logKey] = (subjectsBreakdown[logKey] || 0) + 1;
                             }
-                            midPageBuffer = "";
                         }
                     }
                 });
             }
 
-            // Content hash based on extracted subject + all register numbers in this file (detects duplicate content even if filename was renamed!)
             const contentHash = `${activeSubject}__${students.map(s => s.regNo).join(',')}`;
             const summarySubject = activeSubject.replace(/^PAPER DETAILS:\s*/i, '');
 
@@ -1178,7 +1164,6 @@
             const seenInCsv = new Set();
             const uniqueFileId = fileIndex * 100;
 
-            // Check if filename has a date pattern DD-MM-YYYY or DD.MM.YYYY
             let detectedDate = "";
             const fnDateMatch = file.name.match(/(\d{2}[\.\-]\d{2}[\.\-]\d{4})/);
             if (fnDateMatch) detectedDate = fnDateMatch[1].replace(/\./g, '-');
