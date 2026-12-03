@@ -75,6 +75,52 @@
             height: 36px;
             font-size: 17px !important;
         }
+
+        /* Notice-Board Friendly Seating Plan Table */
+        .seating-board-table {
+            border-collapse: collapse;
+            width: 100%;
+            color: #000;
+        }
+        .seating-board-table thead {
+            display: table-header-group;
+        }
+        .seating-board-table tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .seating-board-table th, .seating-board-table td {
+            border: 1.5px solid #000;
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+        .seating-board-table th {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background-color: #f1f5f9;
+        }
+        .seating-sl-cell, .seating-type-cell, .seating-room-cell {
+            font-size: 18px;
+            font-weight: 800;
+            text-align: center;
+        }
+        .seating-range-item {
+            font-size: 17.5px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+        .seating-range-item:last-child, .seating-list-item:last-child {
+            margin-bottom: 0;
+        }
+        .seating-list-item {
+            font-size: 16.5px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
         
         @media print {
             .no-print { display: none !important; }
@@ -83,7 +129,7 @@
             .avoid-break { page-break-inside: avoid; margin-bottom: 0px !important; }
             .page-break-hall, .page-break-paper { page-break-before: always; margin-bottom: 0 !important; padding-bottom: 0 !important; border: none !important;}
             .page-break-hall:first-child, .page-break-paper:first-child { page-break-before: avoid; }
-            @page { size: A4 portrait; margin: 6mm; }
+            @page { size: A4 portrait; margin: 7mm; }
             
             .table-bordered th, .table-bordered td { padding: 2px 4px !important; border: 1px solid #000 !important; font-size: 8pt !important; color: #000 !important; }
             h2:not(.bundle-uni-title) { margin-bottom: 2px !important; font-size: 10.5pt !important; margin-top: 0 !important; color: #000 !important;}
@@ -92,6 +138,23 @@
             .mt-10, .mt-8 { margin-top: 6px !important; }
             .py-1\.5, .py-2, .py-1 { padding-top: 1px !important; padding-bottom: 1px !important; }
             .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-slate-50, .bg-slate-100 { background-color: transparent !important; }
+
+            /* Print Notice-Board Seating Table: Large & Clear without Row Clipping */
+            .seating-board-header h2 { font-size: 14pt !important; margin-bottom: 2px !important; }
+            .seating-board-header p { font-size: 10.5pt !important; margin-bottom: 4px !important; }
+            .seating-board-table { border-collapse: collapse !important; width: 100% !important; }
+            .seating-board-table thead { display: table-header-group !important; }
+            .seating-board-table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+            .seating-board-table th, .seating-board-table td {
+                border: 1.2px solid #000 !important;
+                padding: 5px 6px !important;
+                color: #000 !important;
+                background-color: transparent !important;
+            }
+            .seating-board-table th { font-size: 9.5pt !important; }
+            .seating-sl-cell, .seating-type-cell, .seating-room-cell { font-size: 12.5pt !important; font-weight: bold !important; }
+            .seating-range-item { font-size: 12pt !important; font-weight: bold !important; line-height: 1.25 !important; margin-bottom: 3px !important; }
+            .seating-list-item { font-size: 11.5pt !important; font-weight: bold !important; line-height: 1.3 !important; margin-bottom: 3px !important; }
             
             .door-slip-box { border: 2px solid #000 !important; padding: 10px !important; margin-bottom: 10px !important; }
             .door-slip-box h2 { font-size: 15pt !important; }
@@ -164,7 +227,7 @@
                 <div>
                     <div class="flex items-center gap-2.5">
                         <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">UniExam SeatPro</span>
-                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">v9.4 Full Paper Name Fix</span>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">v9.5 Notice-Board Readable</span>
                     </div>
                     <div class="flex items-center gap-2 text-xs text-slate-400">
                         <span>Smart University Examination Suite</span>
@@ -188,7 +251,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Examination Seating & Nominal Roll Suite</h1>
-                    <p class="text-slate-500 text-sm font-medium mt-1">Full multi-line course/paper title extraction • Auto-Date fetch & Mismatch/Duplicate guard</p>
+                    <p class="text-slate-500 text-sm font-medium mt-1">Large notice-board readable seating font with page-safe row breaks • Auto-Date & Mismatch guard</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
@@ -549,7 +612,7 @@
                     currentSession,
                     sessionsData
                 };
-                localStorage.setItem('examSeatingAppState_v9.4', JSON.stringify(state));
+                localStorage.setItem('examSeatingAppState_v9.5', JSON.stringify(state));
                 const badge = document.getElementById('autoSaveBadge');
                 if (badge) badge.classList.remove('hidden');
             } catch (e) {
@@ -559,7 +622,7 @@
 
         function loadFromStorage() {
             try {
-                const keys = ['examSeatingAppState_v9.4', 'examSeatingAppState_v9.3', 'examSeatingAppState_v9.2'];
+                const keys = ['examSeatingAppState_v9.5', 'examSeatingAppState_v9.4', 'examSeatingAppState_v9.3'];
                 let raw = null;
                 for (const k of keys) {
                     raw = localStorage.getItem(k);
@@ -937,7 +1000,6 @@
             return s.toUpperCase();
         }
 
-        // Fixed Parser: Never truncates multi-line paper titles or paper titles containing colons (e.g. "Indian Polity : Political Dynamics and Emerging Trends")
         function parsePageMetadata(cleanPageText, fileFallbackSubject, fallbackScheme, fallbackType, fallbackSlot) {
             let subj = fileFallbackSubject;
             let scheme = fallbackScheme;
@@ -965,7 +1027,6 @@
                 slot = slotMatch[1].trim().replace(/\s*\|\s*/g, ' ');
             }
 
-            // Capture full Course or Paper Details across multiple lines (allows colons inside the title, stops only at Slot: / Exam Date: / Sl.No)
             const paperDetailsMatch = cleanPageText.match(/\bPaper\s*Details\s*:\s*\|?\s*(.*?)(?=\bExam\s*Date|\bDate\s*of\s*Exam|\bSI\.No|\bSl\.No|#|\bRegister\s*Number|\bReg\.?\s*No)/i);
             const courseFullMatch = cleanPageText.match(/\bCourse\s*:\s*\|?\s*(.*?)(?=\bSlot\s*:|\bPaper\s*Details\s*:|\bExam\s*Date|\bDate\s*of\s*Exam|\bSI\.No|\bSl\.No|#)/i);
 
@@ -980,7 +1041,6 @@
             }
 
             if (extractedTitle) {
-                // Safety check: If the extracted title somehow lost the beginning (e.g., starts with "SYLLABUS]"), use the full filename fallback + slot!
                 if (/^SYLLABUS\]/i.test(extractedTitle) || (extractedTitle.includes(']') && !extractedTitle.includes('['))) {
                     const baseFromFn = fileFallbackSubject.replace(/^PAPER DETAILS:\s*/i, '');
                     subj = "PAPER DETAILS: " + baseFromFn + (slot && !baseFromFn.includes(slot) ? ` --(${slot})` : "");
@@ -1012,7 +1072,6 @@
             else if (/PG/i.test(file.name)) { fileScheme = "PG"; }
             else if (/CBCSS/i.test(file.name)) { fileScheme = "CBCSS"; }
 
-            // Clean filename fallback (e.g. "POL3MN202 - Indian Polity _ Political Dynamics and Emerging Trends [Political S")
             let cleanFileName = file.name.replace(/\.pdf$/i, '').replace(/^NR_/i, '').trim();
             const fnAfterYear = cleanFileName.match(/202\d[_\-\s]+(.*)/i);
             let fileFallbackSubject = "PAPER DETAILS: " + (fnAfterYear && fnAfterYear[1].trim() ? fnAfterYear[1].trim() : cleanFileName).toUpperCase();
@@ -1060,7 +1119,6 @@
                 });
                 const cleanPageText = pageLines.join(" ").replace(/\s+/g, " ");
 
-                // Parse full page header once per page using the complete joined text (prevents multi-line title truncation!)
                 if (/(?:Paper\s*Details|Course\s*:|Nominal\s*Roll|University\s*of\s*Calicut)/i.test(cleanPageText)) {
                     const meta = parsePageMetadata(cleanPageText, fileFallbackSubject, activeScheme, activeBroadType, activeSlot);
                     if (meta.subject !== activeSubject && i > 1) subPaperCounter++;
@@ -1092,7 +1150,6 @@
                 if (/4\/202\d/i.test(cleanPageText) || /April/i.test(cleanPageText)) detectedMonth = "April";
                 else if (/11\/202\d/i.test(cleanPageText) || /November/i.test(cleanPageText)) detectedMonth = "November";
 
-                // Extract students on this page
                 rows.forEach(r => {
                     for (let k = 0; k < r.items.length; k++) {
                         const token = r.items[k].str.replace(/\s+/g, '');
@@ -1690,19 +1747,19 @@
 
             else if (tabName === 'seating') {
                 html += `
-                    <div class="text-center mb-5">
+                    <div class="seating-board-header text-center mb-5">
                         ${colHeader}
-                        <h2 class="text-2xl font-bold uppercase tracking-wide">[${currentSession}] SEAT ARRANGEMENT - UNIVERSITY EXAMINATION</h2>
+                        <h2 class="text-2xl font-extrabold uppercase tracking-wide">[${currentSession}] SEAT ARRANGEMENT - UNIVERSITY EXAMINATION</h2>
                         <p class="font-bold text-base mt-1">Date of Examination: ${dateStr}</p>
                     </div>
-                    <table class="table-bordered text-sm font-bold shadow-sm">
-                        <thead class="bg-gray-100">
+                    <table class="seating-board-table shadow-sm">
+                        <thead>
                             <tr>
-                                <th class="w-10 text-center py-2">SL</th>
-                                <th class="w-16 text-center py-2">TYPE</th>
-                                <th class="w-20 text-center py-2">ROOM</th>
-                                <th class="w-52 text-left py-2">REG NO-RANGE</th>
-                                <th class="text-left py-2">REG NOS</th>
+                                <th class="w-12 text-center">SL</th>
+                                <th class="w-20 text-center">TYPE</th>
+                                <th class="w-24 text-center">ROOM</th>
+                                <th class="w-60 text-left">REG NO-RANGE</th>
+                                <th class="text-left">REG NOS</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1718,17 +1775,17 @@
                     let rangeStr = "";
                     let listStr = "";
                     for (let [pKey, regs] of Object.entries(byPaper)) {
-                        rangeStr += `<div class="mb-1.5">${formatRegRange(regs)}</div>`;
-                        listStr += `<div class="mb-1.5">${formatRegList(regs)}</div>`;
+                        rangeStr += `<div class="seating-range-item">${formatRegRange(regs)}</div>`;
+                        listStr += `<div class="seating-list-item">${formatRegList(regs)}</div>`;
                     }
 
                     html += `
-                        <tr class="avoid-break hover:bg-gray-50">
-                            <td class="text-center align-top py-2">${idx + 1}</td>
-                            <td class="text-center align-top py-2">${getHallType(hall)}</td>
-                            <td class="text-center align-top py-2">${hall.room}</td>
-                            <td class="align-top py-2">${rangeStr}</td>
-                            <td class="align-top leading-relaxed py-2">${listStr}</td>
+                        <tr>
+                            <td class="seating-sl-cell">${idx + 1}</td>
+                            <td class="seating-type-cell">${getHallType(hall)}</td>
+                            <td class="seating-room-cell">${hall.room}</td>
+                            <td>${rangeStr}</td>
+                            <td>${listStr}</td>
                         </tr>
                     `;
                 });
@@ -2210,6 +2267,25 @@
                         .page-break-hall:first-child, .page-break-paper:first-child { page-break-before: avoid; }
                         h2:not(.bundle-uni-title) { font-size: 10.5pt !important; margin-bottom: 2px !important; margin-top: 0 !important; }
                         h3.college-header { font-size: 11.5pt !important; margin-bottom: 2px !important; margin-top: 0 !important; text-align: center; }
+
+                        /* Pop-out Print Notice-Board Seating Table */
+                        .seating-board-header h2 { font-size: 14pt !important; margin-bottom: 2px !important; text-align: center; }
+                        .seating-board-header p { font-size: 10.5pt !important; margin-bottom: 6px !important; text-align: center; font-weight: bold; }
+                        .seating-board-table { border-collapse: collapse !important; width: 100% !important; }
+                        .seating-board-table thead { display: table-header-group !important; }
+                        .seating-board-table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+                        .seating-board-table th, .seating-board-table td {
+                            border: 1.2px solid #000 !important;
+                            padding: 5px 6px !important;
+                            color: #000 !important;
+                            background-color: transparent !important;
+                            vertical-align: top;
+                        }
+                        .seating-board-table th { font-size: 9.5pt !important; font-weight: bold; }
+                        .seating-sl-cell, .seating-type-cell, .seating-room-cell { font-size: 12.5pt !important; font-weight: bold; text-align: center; }
+                        .seating-range-item { font-size: 12pt !important; font-weight: bold; line-height: 1.25 !important; margin-bottom: 3px !important; }
+                        .seating-list-item { font-size: 11.5pt !important; font-weight: bold; line-height: 1.3 !important; margin-bottom: 3px !important; }
+
                         .door-slip-box { border: 2px solid #000; padding: 10px; margin-bottom: 12px !important; }
                         .door-slip-box .room-giant { font-size: 20pt !important; }
                         .door-slip-box .reg-giant { font-size: 10pt !important; line-height: 1.35 !important; }
