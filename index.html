@@ -227,7 +227,7 @@
                 <div>
                     <div class="flex items-center gap-2.5">
                         <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">UniExam SeatPro</span>
-                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">v9.5 Notice-Board Readable</span>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">v9.8 Calendar & Yearwise</span>
                     </div>
                     <div class="flex items-center gap-2 text-xs text-slate-400">
                         <span>Smart University Examination Suite</span>
@@ -251,7 +251,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Examination Seating & Nominal Roll Suite</h1>
-                    <p class="text-slate-500 text-sm font-medium mt-1">Large notice-board readable seating font with page-safe row breaks • Auto-Date & Mismatch guard</p>
+                    <p class="text-slate-500 text-sm font-medium mt-1">Simple yearwise calendar date picker with saved date quick-load • Notice-board readable seating plan</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
@@ -278,7 +278,7 @@
             </div>
 
             <!-- 4-Column Settings Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
                 <div class="pro-card p-5 rounded-2xl">
                     <div class="flex items-center gap-2.5 mb-3.5 text-indigo-600">
                         <div class="p-2 bg-indigo-50 rounded-xl"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg></div>
@@ -313,33 +313,47 @@
                 <div class="pro-card p-5 rounded-2xl">
                     <div class="flex items-center gap-2.5 mb-3.5 text-purple-600">
                         <div class="p-2 bg-purple-50 rounded-xl"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div>
-                        <h3 class="font-extrabold text-sm text-slate-800">Date & Session</h3>
+                        <h3 class="font-extrabold text-sm text-slate-800">Calendar & Session</h3>
                     </div>
-                    <div class="space-y-3">
-                        <div class="flex gap-2">
-                            <div class="w-1/2">
-                                <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Month</label>
-                                <select id="examMonth" onchange="saveToStorage(); if(masterData.length) showTab(activeTab);" class="w-full border border-slate-200 rounded-xl px-2 py-1.5 text-sm focus:border-purple-500 focus:outline-none bg-slate-50 font-bold text-slate-700">
-                                    <option>April</option>
-                                    <option selected>November</option>
-                                </select>
-                            </div>
-                            <div class="w-1/2">
-                                <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Year</label>
-                                <input type="text" id="examYear" value="2026" oninput="saveToStorage(); if(masterData.length && activeTab !== 'rooms') showTab(activeTab);" class="w-full border border-slate-200 rounded-xl px-2.5 py-1.5 text-sm focus:border-purple-500 focus:outline-none bg-slate-50 font-bold text-slate-700">
-                            </div>
+                    <div class="space-y-2.5">
+                        <div>
+                            <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Select Date (Calendar)</label>
+                            <input type="date" id="calendarDateInput" value="2026-11-07" onchange="handleCalendarPickerChange(this.value)" class="w-full border border-slate-200 rounded-xl px-2.5 py-1.5 text-sm focus:border-purple-500 focus:outline-none bg-slate-50 font-bold text-slate-800">
                         </div>
                         <div class="flex gap-2">
                             <div class="w-2/3">
-                                <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Exam Date (Auto)</label>
-                                <input type="text" id="examDate" value="29-10-2026" oninput="saveToStorage(); if(masterData.length && activeTab !== 'rooms') showTab(activeTab);" class="w-full border border-slate-200 rounded-xl px-2.5 py-1.5 text-sm focus:border-purple-500 focus:outline-none bg-slate-50 font-bold text-slate-700">
+                                <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Exam Date</label>
+                                <input type="text" id="examDate" value="07-11-2026" onchange="handleManualDateChange(this.value)" class="w-full border border-slate-200 rounded-xl px-2 py-1.5 text-xs focus:border-purple-500 focus:outline-none bg-white font-bold text-slate-700">
                             </div>
                             <div class="w-1/3">
                                 <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Session</label>
-                                <select id="examSession" onchange="switchActiveSession(this.value);" class="w-full border border-purple-200 rounded-xl px-2 py-1.5 text-sm focus:border-purple-500 focus:outline-none bg-purple-50 font-extrabold text-purple-700">
+                                <select id="examSession" onchange="switchActiveSession(this.value);" class="w-full border border-purple-200 rounded-xl px-1.5 py-1.5 text-xs focus:border-purple-500 focus:outline-none bg-purple-50 font-extrabold text-purple-700">
                                     <option value="FN">FN</option>
                                     <option value="AN">AN</option>
                                 </select>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="w-1/2">
+                                <label class="text-[10px] text-slate-400 font-bold uppercase block mb-0.5">Month</label>
+                                <select id="examMonth" onchange="saveToStorage(); if(masterData.length) showTab(activeTab);" class="w-full border border-slate-200 rounded-lg px-2 py-1 text-xs focus:border-purple-500 focus:outline-none bg-slate-50 font-bold text-slate-700">
+                                    <option>January</option>
+                                    <option>February</option>
+                                    <option>March</option>
+                                    <option>April</option>
+                                    <option>May</option>
+                                    <option>June</option>
+                                    <option>July</option>
+                                    <option>August</option>
+                                    <option>September</option>
+                                    <option>October</option>
+                                    <option selected>November</option>
+                                    <option>December</option>
+                                </select>
+                            </div>
+                            <div class="w-1/2">
+                                <label class="text-[10px] text-slate-400 font-bold uppercase block mb-0.5">Year</label>
+                                <input type="text" id="examYear" value="2026" oninput="saveToStorage(); if(masterData.length && activeTab !== 'rooms') showTab(activeTab);" class="w-full border border-slate-200 rounded-lg px-2 py-1 text-xs focus:border-purple-500 focus:outline-none bg-slate-50 font-bold text-slate-700">
                             </div>
                         </div>
                     </div>
@@ -353,7 +367,7 @@
                     <div class="space-y-2">
                         <div>
                             <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Default Seats per Room</label>
-                            <input type="number" id="hallStrength" value="30" onchange="if(masterData.length) { customCapacities = []; allocateSeats(); renderStatusBox(); showTab(activeTab); }" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2.5 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-extrabold text-center text-xl text-slate-800">
+                            <input type="number" id="hallStrength" value="30" onchange="if(masterData.length) { customCapacities = []; allocateSeats(); renderStatusBox(); saveToStorage(); showTab(activeTab); }" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2.5 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-extrabold text-center text-xl text-slate-800">
                         </div>
                         <p class="text-[11px] text-slate-400 leading-tight pt-1">Individual room capacity can be customized inside Tab 1.</p>
                     </div>
@@ -376,6 +390,12 @@
                         <button onclick="clearFiles()" class="px-3.5 bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 rounded-xl text-xs font-bold transition-colors">Clear</button>
                     </div>
                 </div>
+            </div>
+
+            <!-- Compact Saved Dates Strip (Only shows dates that have saved data) -->
+            <div id="savedDatesStripWrap" class="hidden mb-6 bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-2.5 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mr-1">Saved Dates:</span>
+                <div id="savedDatesPills" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <!-- Student Locator -->
@@ -453,11 +473,16 @@
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         }
 
+        function createEmptySessionPair() {
+            return {
+                'FN': { masterData: [], hallAllocations: [], customCapacities: [], savedRoomDetails: {}, fileLogs: [], uploadedContentHashes: [], sessionMainDate: "" },
+                'AN': { masterData: [], hallAllocations: [], customCapacities: [], savedRoomDetails: {}, fileLogs: [], uploadedContentHashes: [], sessionMainDate: "" }
+            };
+        }
+
         let currentSession = 'FN';
-        let sessionsData = {
-            'FN': { masterData: [], hallAllocations: [], customCapacities: [], savedRoomDetails: {}, fileLogs: [], uploadedContentHashes: [], sessionMainDate: "" },
-            'AN': { masterData: [], hallAllocations: [], customCapacities: [], savedRoomDetails: {}, fileLogs: [], uploadedContentHashes: [], sessionMainDate: "" }
-        };
+        let examArchive = {};
+        let sessionsData = createEmptySessionPair();
 
         let masterData = [];
         let hallAllocations = [];
@@ -475,8 +500,117 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             loadFromStorage();
+            syncCalendarPickerFromDateInput();
+            renderSavedDatesStrip();
             updateBundleTabVisibility();
         });
+
+        function normalizeDateKey(raw) {
+            return (raw || "").trim().replace(/\//g, '-').replace(/\./g, '-');
+        }
+
+        function getMonthNameFromIndex(idx) {
+            const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            return names[idx] || 'November';
+        }
+
+        function syncCalendarPickerFromDateInput() {
+            const picker = document.getElementById('calendarDateInput');
+            const dtKey = normalizeDateKey(document.getElementById('examDate').value);
+            const parts = dtKey.split('-');
+            if (parts.length === 3 && picker) {
+                const dd = parts[0].padStart(2, '0');
+                const mm = parts[1].padStart(2, '0');
+                const yyyy = parts[2];
+                if (yyyy.length === 4) {
+                    picker.value = `${yyyy}-${mm}-${dd}`;
+                }
+            }
+        }
+
+        function handleCalendarPickerChange(isoDateStr) {
+            if (!isoDateStr) return;
+            const [yyyy, mm, dd] = isoDateStr.split('-');
+            const dtKey = `${dd}-${mm}-${yyyy}`;
+            document.getElementById('examYear').value = yyyy;
+            const mIdx = parseInt(mm, 10) - 1;
+            document.getElementById('examMonth').value = getMonthNameFromIndex(mIdx);
+            handleManualDateChange(dtKey);
+        }
+
+        function renderSavedDatesStrip() {
+            const wrap = document.getElementById('savedDatesStripWrap');
+            const pills = document.getElementById('savedDatesPills');
+            if (!wrap || !pills) return;
+
+            const activeDate = normalizeDateKey(document.getElementById('examDate').value);
+            const keysWithData = Object.keys(examArchive).filter(dtKey => {
+                const arch = examArchive[dtKey];
+                const fnCnt = arch?.FN?.masterData?.length || 0;
+                const anCnt = arch?.AN?.masterData?.length || 0;
+                return (fnCnt + anCnt) > 0;
+            }).sort((a, b) => {
+                const [d1, m1, y1] = a.split('-').map(Number);
+                const [d2, m2, y2] = b.split('-').map(Number);
+                return new Date(y1, m1 - 1, d1) - new Date(y2, m2 - 1, d2);
+            });
+
+            if (keysWithData.length === 0) {
+                wrap.classList.add('hidden');
+                return;
+            }
+
+            wrap.classList.remove('hidden');
+            pills.innerHTML = keysWithData.map(dtKey => {
+                const fnCnt = examArchive[dtKey]?.FN?.masterData?.length || 0;
+                const anCnt = examArchive[dtKey]?.AN?.masterData?.length || 0;
+                const isSelected = (dtKey === activeDate);
+                const cls = isSelected
+                    ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+                    : "bg-emerald-50 text-emerald-950 border-emerald-300 hover:bg-emerald-100";
+
+                return `
+                    <button type="button" onclick="selectArchiveDate('${dtKey}')" class="px-2.5 py-1 rounded-lg border text-xs font-extrabold transition-all cursor-pointer ${cls}">
+                        ${dtKey} <span class="opacity-80 text-[10px]">(${fnCnt + anCnt})</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectArchiveDate(dtKey) {
+            saveCurrentSessionState();
+            const prevKey = normalizeDateKey(document.getElementById('examDate').value);
+            if (prevKey) {
+                examArchive[prevKey] = JSON.parse(JSON.stringify(sessionsData));
+            }
+
+            document.getElementById('examDate').value = dtKey;
+            syncCalendarPickerFromDateInput();
+
+            if (examArchive[dtKey]) {
+                sessionsData = JSON.parse(JSON.stringify(examArchive[dtKey]));
+            } else {
+                sessionsData = createEmptySessionPair();
+            }
+
+            loadSessionState(currentSession);
+            renderSavedDatesStrip();
+            saveToStorage();
+        }
+
+        function handleManualDateChange(newVal) {
+            const dtKey = normalizeDateKey(newVal);
+            document.getElementById('examDate').value = dtKey;
+            syncCalendarPickerFromDateInput();
+            if (examArchive[dtKey]) {
+                sessionsData = JSON.parse(JSON.stringify(examArchive[dtKey]));
+            } else {
+                sessionsData = createEmptySessionPair();
+            }
+            loadSessionState(currentSession);
+            renderSavedDatesStrip();
+            saveToStorage();
+        }
 
         function getPaperKey(s) {
             return `${s.fileId || 1}__${s.subject}__${s.type}`;
@@ -519,6 +653,7 @@
             }
 
             loadSessionState(currentSession);
+            renderSavedDatesStrip();
             saveToStorage();
         }
 
@@ -546,6 +681,7 @@
 
             if (sessionMainDate) {
                 document.getElementById('examDate').value = sessionMainDate;
+                syncCalendarPickerFromDateInput();
             }
 
             updateBundleTabVisibility();
@@ -567,7 +703,7 @@
                         <div class="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center mb-4 text-indigo-500">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                         </div>
-                        <p class="text-base font-extrabold text-slate-700">No Nominal Rolls Loaded for <span id="emptySessionLabel">${sessionName}</span> Session</p>
+                        <p class="text-base font-extrabold text-slate-700">No Nominal Rolls Loaded for <span id="emptySessionLabel">${sessionName}</span> Session (${document.getElementById('examDate').value})</p>
                         <p class="text-xs mt-1 text-slate-400">Upload University Examination PDF or CSV files above to generate reports.</p>
                     </div>`;
             }
@@ -601,6 +737,11 @@
                 hallAllocations.forEach((h, i) => {
                     savedRoomDetails[i] = { room: h.room, invigilator: h.invigilator };
                 });
+                const activeDateKey = normalizeDateKey(document.getElementById('examDate').value);
+                if (activeDateKey) {
+                    examArchive[activeDateKey] = JSON.parse(JSON.stringify(sessionsData));
+                }
+
                 const state = {
                     collegeName: document.getElementById('collegeName').value,
                     examName: document.getElementById('examName').value,
@@ -610,9 +751,11 @@
                     examDate: document.getElementById('examDate').value,
                     hallStrength: document.getElementById('hallStrength').value,
                     currentSession,
-                    sessionsData
+                    sessionsData,
+                    examArchive
                 };
-                localStorage.setItem('examSeatingAppState_v9.5', JSON.stringify(state));
+                localStorage.setItem('examSeatingAppState_v9.8', JSON.stringify(state));
+                renderSavedDatesStrip();
                 const badge = document.getElementById('autoSaveBadge');
                 if (badge) badge.classList.remove('hidden');
             } catch (e) {
@@ -622,7 +765,7 @@
 
         function loadFromStorage() {
             try {
-                const keys = ['examSeatingAppState_v9.5', 'examSeatingAppState_v9.4', 'examSeatingAppState_v9.3'];
+                const keys = ['examSeatingAppState_v9.8', 'examSeatingAppState_v9.7', 'examSeatingAppState_v9.6', 'examSeatingAppState_v9.5'];
                 let raw = null;
                 for (const k of keys) {
                     raw = localStorage.getItem(k);
@@ -637,10 +780,20 @@
                 if (state.examYear) document.getElementById('examYear').value = state.examYear;
                 if (state.examDate) document.getElementById('examDate').value = state.examDate;
                 if (state.hallStrength) document.getElementById('hallStrength').value = state.hallStrength;
-                
+
+                if (state.examArchive) {
+                    examArchive = state.examArchive;
+                }
                 if (state.sessionsData) {
                     sessionsData = state.sessionsData;
                 }
+                const activeDateKey = normalizeDateKey(document.getElementById('examDate').value);
+                if (activeDateKey && examArchive[activeDateKey]) {
+                    sessionsData = JSON.parse(JSON.stringify(examArchive[activeDateKey]));
+                } else if (activeDateKey && sessionsData && (sessionsData.FN?.masterData?.length || sessionsData.AN?.masterData?.length)) {
+                    examArchive[activeDateKey] = JSON.parse(JSON.stringify(sessionsData));
+                }
+
                 if (state.currentSession) {
                     currentSession = state.currentSession;
                 }
@@ -839,6 +992,10 @@
             uploadedContentHashes = [];
             sessionMainDate = "";
             sessionsData[currentSession] = { masterData: [], hallAllocations: [], customCapacities: [], savedRoomDetails: {}, fileLogs: [], uploadedContentHashes: [], sessionMainDate: "" };
+            const activeDateKey = normalizeDateKey(document.getElementById('examDate').value);
+            if (activeDateKey && examArchive[activeDateKey]) {
+                examArchive[activeDateKey][currentSession] = JSON.parse(JSON.stringify(sessionsData[currentSession]));
+            }
             saveToStorage();
             loadSessionState(currentSession);
         }
@@ -910,8 +1067,11 @@
                         }
                     }
                     if (bestDate) {
-                        sessionMainDate = bestDate;
+                        sessionMainDate = normalizeDateKey(bestDate);
                         document.getElementById('examDate').value = sessionMainDate;
+                        syncCalendarPickerFromDateInput();
+                    } else {
+                        sessionMainDate = normalizeDateKey(document.getElementById('examDate').value);
                     }
                 }
 
@@ -932,11 +1092,12 @@
                         return;
                     }
 
-                    if (sessionMainDate && item.detectedDate && item.detectedDate !== sessionMainDate) {
+                    const normItemDate = normalizeDateKey(item.detectedDate);
+                    if (sessionMainDate && normItemDate && normItemDate !== sessionMainDate) {
                         fileLogs.push(`
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-red-50 px-3 py-2 rounded-lg border-2 border-red-400 gap-1">
                                 <span class="font-bold text-red-950">${item.fileName} &rarr; <span class="text-red-800">${item.summarySubject}</span></span>
-                                <span class="text-xs font-extrabold bg-red-600 text-white px-2.5 py-0.5 rounded shadow-sm">❌ DATE MISMATCH (File Date: ${item.detectedDate} | Expected: ${sessionMainDate}) — Skipped</span>
+                                <span class="text-xs font-extrabold bg-red-600 text-white px-2.5 py-0.5 rounded shadow-sm">❌ DATE MISMATCH (File Date: ${normItemDate} | Expected: ${sessionMainDate}) — Skipped</span>
                             </div>`);
                         return;
                     }
@@ -953,7 +1114,7 @@
 
                     Object.entries(item.subjectsBreakdown).forEach(([key, cnt]) => {
                         const [sch, subjTitle] = key.split(' • ');
-                        const dateTag = item.detectedDate ? ` • 📅 ${item.detectedDate}` : '';
+                        const dateTag = normItemDate ? ` • 📅 ${normItemDate}` : '';
                         fileLogs.push(`
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-white px-3 py-1.5 rounded-lg border border-emerald-200 gap-1">
                                 <span class="font-semibold text-slate-700"><b class="text-emerald-800">Paper #${validPaperNumber++}:</b> ${item.fileName} &rarr; <span class="text-indigo-700 font-bold">${subjTitle.replace(/^PAPER DETAILS:\s*/i, '')}</span></span>
@@ -1144,7 +1305,7 @@
 
                 const dateMatch = cleanPageText.match(/(?:Exam\s*Date|Date\s*of\s*Examination)\s*:?\s*\|?\s*(\d{2}[\.\-\/]\d{2}[\.\-\/]\d{4})/i);
                 if (dateMatch && !detectedDate) {
-                    detectedDate = dateMatch[1].replace(/[\.\/]/g, '-');
+                    detectedDate = normalizeDateKey(dateMatch[1]);
                 }
 
                 if (/4\/202\d/i.test(cleanPageText) || /April/i.test(cleanPageText)) detectedMonth = "April";
@@ -1223,7 +1384,7 @@
 
             let detectedDate = "";
             const fnDateMatch = file.name.match(/(\d{2}[\.\-]\d{2}[\.\-]\d{4})/);
-            if (fnDateMatch) detectedDate = fnDateMatch[1].replace(/\./g, '-');
+            if (fnDateMatch) detectedDate = normalizeDateKey(fnDateMatch[1]);
             
             lines.forEach((line, i) => {
                 if (i === 0 || !line.trim()) return; 
